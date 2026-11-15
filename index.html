@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ardi Hosting — Panel Pterodactyl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1A1A1E; --card:#F2F2F0; --ink:#111113; --tag:#FFDE59;
+  --mut:#8A8A93; --line:#D8D8D3; --onbg:#EDEDEF; --onbg2:#B8B8C0;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{background:#1A1A1E;scroll-behavior:smooth;scroll-padding-top:calc(85px + env(safe-area-inset-top,0px))}
+body{margin:0;background:#1A1A1E;background:var(--bg);color:#EDEDEF;color:var(--onbg);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;overflow-x:hidden}
+/* grid titik halus */
+body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:-1;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:26px 26px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tag);outline-offset:3px}
+
+/* NAVBAR */
+.navbar{position:-webkit-sticky;position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:rgba(26,26,30,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:rgba(26,26,30,.96);z-index:99}
+.nav-inner{max-width:1040px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.2rem;font-weight:800;color:var(--tag);text-decoration:none;letter-spacing:-.02em}
+.nav-links a{color:var(--onbg2);text-decoration:none;font-size:.9rem;font-weight:600;transition:color .2s;margin-left:24px}
+.nav-links a:hover{color:var(--tag)}
+
+/* MAIN */
+.wrap{max-width:1040px;margin:auto;padding:65px 20px 56px}
+.hero{text-align:center;margin-bottom:45px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.hero h1 span{display:block;animation:wipe 1s cubic-bezier(.77,0,.175,1) backwards}
+.hero h1 span:nth-child(2){animation-delay:.25s}
+.hero .sub{animation:rise .8s cubic-bezier(.16,1,.3,1) .6s backwards}
+.hero-btn{animation:rise .8s cubic-bezier(.16,1,.3,1) .8s backwards}
+.hero h1{font-size:2.4rem;font-size:clamp(2rem,6vw,3.7rem);line-height:1.1;margin:0 0 18px;font-weight:800;letter-spacing:-.05em}
+.hero h1 span+span{margin-top:2px}
+.tepercaya{color:var(--tag)}
+.sub{max-width:46ch;margin:auto;font-size:1.05rem;color:var(--onbg2)}
+.hero-btn{display:inline-block;margin-top:25px;padding:13px 26px;border-radius:10px;background:var(--tag);color:var(--ink);text-decoration:none;font-weight:800;border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(255,222,89,.35);transition:transform .15s,box-shadow .15s}
+.hero-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(255,222,89,.5)}
+.hero-btn:active{transform:translate(2px,2px);box-shadow:0 0 0}
+
+/* INFO */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:14px;gap:14px;margin-bottom:55px}
+.info{padding:18px 14px;border:1px dashed rgba(255,255,255,.25);border-radius:14px;text-align:center}
+.info strong{display:block;font-size:1.15rem;color:var(--tag);letter-spacing:-.02em}
+.info span{color:var(--onbg2);font-size:.85rem}
+
+/* SECTION */
+.section-title{margin-bottom:22px}
+.section-title h2{font-size:2rem;margin:0;letter-spacing:-.03em}
+.section-title p{color:var(--onbg2);margin:5px 0 0}
+
+/* SEARCH */
+.search-box{margin-bottom:25px}
+.search-box input{width:100%;padding:15px 18px;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-family:inherit;font-size:1rem;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--tag)}
+.search-box input::placeholder{color:#898990}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));grid-gap:18px;gap:18px}
+
+/* CARD */
+.card{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card h2{margin:0;font-size:3.2rem;font-weight:800;letter-spacing:-.07em;line-height:.95;text-transform:uppercase}
+.card .nm{margin:8px 0 18px;color:var(--mut);font-size:.9rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+
+/* SPEC */
+.spec{list-style:none;margin:0;padding:0}
+.spec li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.spec li span:first-child{color:var(--mut);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem;margin-right:10px}
+.spec li span:last-child{font-weight:800;text-align:right}
+
+/* PRICE */
+.price{display:flex;align-items:baseline;margin:18px 0 14px}
+.price b{font-size:1.9rem;font-weight:800;background:var(--tag);color:var(--ink);padding:2px 14px 4px;border-radius:8px;transform:rotate(-1.8deg);display:inline-block;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-right:8px}
+.price small{color:var(--mut)}
+
+/* BUTTON */
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;background:var(--ink);color:var(--card);padding:12px;border-radius:10px;margin-top:auto;transition:background .2s,transform .15s}
+.btn:hover{background:#333}
+.btn:active{transform:scale(.98)}
+
+/* BADGE */
+.hot{position:absolute;top:-11px;right:16px;background:var(--tag);color:var(--ink);font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:20px;transform:rotate(2.5deg);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
+
+/* RESELLER */
+.card.res{background:var(--tag);border:1.5px solid var(--ink);padding:26px 22px 22px}
+.card.res h2{font-size:2.8rem;letter-spacing:-.02em;line-height:1.05}
+.card.res .nm{margin:14px 0 18px}
+.card.res .spec li{padding:12px 0}
+.card.res .hot{top:-13px;right:18px}
+
+/* REVEAL: aktif HANYA kalau JS jalan (class .js). Tanpa JS / browser lama, semua tetap tampil */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease var(--d,0ms),transform .7s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+.empty{display:none;text-align:center;padding:30px;color:var(--onbg2)}
+
+/* CHANNEL */
+.channel-links{display:flex;flex-direction:column;margin:36px auto 40px;width:100%;max-width:420px}
+.channel-links a{display:flex;align-items:center;justify-content:center;padding:16px;border:1.5px solid var(--tag);border-radius:10px;background:var(--tag);color:var(--ink);text-decoration:none;font-size:1rem;font-weight:800;box-shadow:3px 3px 0 rgba(255,222,89,.35);transition:transform .15s,box-shadow .15s;margin-bottom:14px}
+.channel-links a.alt{background:transparent;color:var(--tag);box-shadow:none}
+.channel-links a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(255,222,89,.5)}
+
+/* FAQ */
+.faq{margin-top:65px}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.14)}
+.faq-item:first-of-type{border-top:1px solid rgba(255,255,255,.14)}
+.faq-question{width:100%;padding:18px 0;background:none;border:none;color:#fff;font-family:inherit;font-size:1rem;font-weight:700;text-align:left;display:flex;justify-content:space-between;cursor:pointer}
+.faq-question span{color:var(--tag);font-size:1.3rem;line-height:1}
+.faq-answer{max-height:0;overflow:hidden;color:var(--onbg2);transition:max-height .3s ease,padding .3s}
+.faq-item.open .faq-answer{max-height:180px;padding-bottom:18px}
+
+/* FOOTER */
+.pay{margin-top:45px;max-width:60ch;font-size:.95rem;color:var(--onbg2)}
+footer{margin-top:35px;font-size:.85rem;opacity:.5;text-align:center}
+
+/* FLOATING */
+.fab{position:fixed;right:20px;z-index:90;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.float-wa{bottom:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));background:#25D366;color:#fff}
+.back-top{bottom:150px;bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--tag);color:var(--ink);font-size:20px;font-weight:800;font-family:inherit;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.back-top.show{opacity:1;visibility:visible}
+.mus{bottom:86px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--tag);color:var(--ink);display:none}
+.mus.on{display:grid}
+.eq{display:flex;align-items:flex-end;height:18px}
+.eq i{width:4px;height:100%;margin:0 1.5px;background:currentColor;border-radius:2px;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.45s}
+.mus.mute .eq i{animation:none;transform:scaleY(.25)}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* GATE (aktif hanya kalau MUSIC_SRC diisi) */
+.gate{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:var(--bg);display:none;place-items:center;padding:24px;text-align:center}
+.gate.on{display:grid}
+.gate.out{opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.gate h2{font-size:2.4rem;font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:-.05em;line-height:1.05;margin:0 0 8px;color:var(--tag)}
+.gate p{color:var(--onbg2);margin:0 0 24px}
+.gate button{font:inherit;font-weight:800;background:var(--tag);color:var(--ink);border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(255,222,89,.35);border-radius:10px;padding:14px 30px;cursor:pointer}
+.ardi{font-family:'Space Grotesk',system-ui,sans-serif}
+
+@media(max-width:600px){
+  .wrap{padding:45px 16px}
+  .nav-links a{font-size:.78rem;margin-left:12px}
+  .info-grid{grid-gap:8px;gap:8px}.info{padding:14px 6px}.info strong{font-size:1rem}.info span{font-size:.72rem}
+  .section-title h2{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div>
+    <h2>Ardi Hosting</h2>
+    <p class="ardi">Menjual Kebutuhan Hosting Kalian Tepercaya &amp; Aman.</p>
+    <button id="enter">Masuk</button>
+  </div>
+</div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">ARDI HOSTING.</a>
+    <div class="nav-links">
+      <a href="#paket">Paket</a>
+      <a href="#reseller">Reseller</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>
+      <span>Panel Pterodactyl Murah</span>
+      <span class="tepercaya">Tepercaya &amp; Aman</span>
+    </h1>
+    <p class="sub">Buat bot WhatsApp, bot Telegram, atau server game. Pilih ukuran RAM, chat admin, akun panel dikirim setelah bayar.</p>
+    <a href="#paket" class="hero-btn">Lihat paket</a>
+  </section>
+
+  <section class="info-grid">
+    <div class="info"><strong>Rp3.000</strong><span>Harga mulai dari</span></div>
+    <div class="info"><strong>30 hari</strong><span>Masa aktif panel</span></div>
+    <div class="info"><strong>Permanen</strong><span>Paket reseller</span></div>
+  </section>
+
+  <section id="paket">
+    <div class="section-title">
+      <h2>Pilih paket panel</h2>
+      <p>Temukan paket yang sesuai kebutuhanmu.</p>
+    </div>
+    <div class="search-box">
+      <input type="search" id="search" placeholder="Cari paket, contoh: 4GB atau Unlimited" aria-label="Cari paket">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Paket yang kamu cari tidak ditemukan. Coba ketik angka RAM, misalnya 6.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="section-title">
+      <h2>Pertanyaan umum</h2>
+      <p>Informasi sebelum membeli panel.</p>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Apa itu panel Pterodactyl?<span>+</span></button>
+      <div class="faq-answer">Panel Pterodactyl adalah dashboard untuk mengelola server seperti bot WhatsApp, bot Telegram, dan aplikasi lainnya.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Berapa lama masa aktif panel?<span>+</span></button>
+      <div class="faq-answer">Paket panel biasa aktif 30 hari. Paket reseller aktif permanen.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Bagaimana cara membeli?<span>+</span></button>
+      <div class="faq-answer">Pilih paket, tekan tombol beli, lalu kamu diarahkan ke WhatsApp admin untuk melanjutkan transaksi.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">Apakah ada script bot gratis?<span>+</span></button>
+      <div class="faq-answer">Ada. Gabung channel Free Script Bot WA di bawah.</div>
+    </div>
+  </section>
+
+  <p class="pay">Cara beli: tekan tombol di kartu paket, chat terbuka otomatis ke WhatsApp admin dengan paket yang kamu pilih. Kirim pembayaran, lalu tunggu data login panel.</p>
+
+  <div class="channel-links">
+    <a href="https://whatsapp.com/channel/0029VbDc9oxBlHpdtOywFr3v" target="_blank" rel="noopener">Lihat testimoni</a>
+    <a class="alt" href="https://whatsapp.com/channel/0029VbDvfQl2975IYq3Djm3t" target="_blank" rel="noopener">Free script bot WA</a>
+  </div>
+
+  <footer>© 2026 Ardi Hosting. All rights reserved.</footer>
+</main>
+
+<a class="fab float-wa" href="https://wa.me/6285191083675" target="_blank" rel="noopener" aria-label="Chat admin lewat WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+<button class="fab mus" id="mus" aria-label="Matikan atau nyalakan musik"><span class="eq"><i></i><i></i><i></i></span></button>
+<button class="fab back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+
+<script>
+/* ====== ISI DI SINI ====== */
+var WA = "6285191083675";
+/* Link lagu (.mp3). Kosong = tanpa lagu dan tanpa layar masuk. */
+var MUSIC_SRC = "https://files.catbox.moe/78oewh.mp3";
+var MUSIC_VOLUME = 0.5;
+
+var PAKET = [
+  {n:"4GB", p:3000, ram:"4 GB", disk:"4 GB", cpu:"100%", murah:true},
+  {n:"5GB", p:4000, ram:"5 GB", disk:"5 GB", cpu:"120%"},
+  {n:"6GB", p:5000, ram:"6 GB", disk:"6 GB", cpu:"140%"},
+  {n:"7GB", p:6000, ram:"7 GB", disk:"7 GB", cpu:"160%"},
+  {n:"8GB", p:7000, ram:"8 GB", disk:"8 GB", cpu:"180%"},
+  {n:"Unlimited", p:8000, ram:"Unlimited", disk:"Unlimited", cpu:"Unlimited", hot:true}
+];
+var RES = {n:"Reseller", p:12000};
+/* ========================= */
+
+/* helper: forEach aman untuk NodeList di browser lama */
+var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
+var rp = function(x){ return "Rp" + String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+var link = function(n){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent("Halo, saya mau beli paket " + n + "."); };
+var grid = document.getElementById("grid");
+
+/* ---------- RENDER KARTU ---------- */
+PAKET.forEach(function(k){
+  grid.insertAdjacentHTML("beforeend",
+    '<article class="card" data-search="' + k.n.toLowerCase() + '">' +
+      (k.murah ? '<span class="hot">Paling murah</span>' : '') +
+      (k.hot ? '<span class="hot">Best seller</span>' : '') +
+      '<h2>' + k.n + '</h2>' +
+      '<p class="nm">Panel ' + k.n + '</p>' +
+      '<ul class="spec">' +
+        '<li><span>RAM</span><span>' + k.ram + '</span></li>' +
+        '<li><span>Disk</span><span>' + k.disk + '</span></li>' +
+        '<li><span>CPU</span><span>' + k.cpu + '</span></li>' +
+        '<li><span>Masa aktif</span><span>30 hari</span></li>' +
+      '</ul>' +
+      '<div class="price"><b>' + rp(k.p) + '</b><small>/ bulan</small></div>' +
+      '<a class="btn" href="' + link(k.n) + '" target="_blank" rel="noopener">Beli panel ' + k.n + '</a>' +
+    '</article>');
+});
+
+grid.insertAdjacentHTML("beforeend",
+  '<article class="card res" id="reseller" data-search="reseller">' +
+    '<span class="hot">Permanen</span>' +
+    '<h2>' + RES.n + '</h2>' +
+    '<p class="nm">Panel Reseller</p>' +
+    '<ul class="spec">' +
+      '<li><span>Akses</span><span>Buat server sendiri</span></li>' +
+      '<li><span>Kelola</span><span>User &amp; server pembeli</span></li>' +
+      '<li><span>Masa aktif</span><span>Permanen</span></li>' +
+      '<li><span>Biaya</span><span>Sekali bayar</span></li>' +
+    '</ul>' +
+    '<div class="price"><b>' + rp(RES.p) + '</b><small>/ permanen</small></div>' +
+    '<a class="btn" href="' + link("Reseller") + '" target="_blank" rel="noopener">Beli reseller</a>' +
+  '</article>');
+
+/* ---------- SEARCH ---------- */
+try {
+  var search = document.getElementById("search"), empty = document.getElementById("empty");
+  search.addEventListener("input", function(){
+    var q = search.value.toLowerCase().trim(), found = 0;
+    each(document.querySelectorAll("#grid .card"), function(c){
+      var m = c.getAttribute("data-search").indexOf(q) > -1;
+      c.style.display = m ? "" : "none";
+      if (m) found++;
+    });
+    empty.style.display = found ? "none" : "block";
+  });
+} catch(e){}
+
+/* ---------- FAQ ---------- */
+try {
+  each(document.querySelectorAll(".faq-question"), function(b){
+    b.addEventListener("click", function(){
+      var item = b.parentNode, was = item.classList.contains("open");
+      each(document.querySelectorAll(".faq-item"), function(f){
+        f.classList.remove("open");
+        f.querySelector("span").textContent = "+";
+        f.querySelector("button").setAttribute("aria-expanded","false");
+      });
+      if (!was) {
+        item.classList.add("open");
+        b.querySelector("span").textContent = "\u2212";
+        b.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+} catch(e){}
+
+/* ---------- REVEAL (aman: tanpa IntersectionObserver, semua tetap tampil) ---------- */
+try {
+  (function(){
+    if (!("IntersectionObserver" in window)) return;
+    var groups = [".info","#paket .section-title",".search-box","#grid .card","#faq .section-title",".faq-item",".pay",".channel-links a"];
+    var all = [];
+    groups.forEach(function(sel){
+      each(document.querySelectorAll(sel), function(el, i){
+        el.style.setProperty("--d", (i % 3) * 110 + "ms");
+        all.push(el);
+      });
+    });
+    document.documentElement.classList.add("js");
+    all.forEach(function(el){ el.classList.add("reveal"); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, {threshold:.1});
+    all.forEach(function(el){ io.observe(el); });
+    /* pengaman: kalau 2.5 detik belum muncul, paksa tampil semua */
+    setTimeout(function(){ all.forEach(function(el){ el.classList.add("in"); }); }, 2500);
+  })();
+} catch(e){
+  document.documentElement.classList.remove("js");
+}
+
+/* ---------- BACK TO TOP ---------- */
+var backTop = document.getElementById("backTop");
+window.addEventListener("scroll", function(){
+  var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+  backTop.classList.toggle("show", y > 400);
+}, false);
+backTop.addEventListener("click", function(){
+  try { window.scrollTo({top:0, behavior:"smooth"}); } catch(e){ window.scrollTo(0,0); }
+});
+
+/* ---------- MUSIK ---------- */
+try {
+  if (MUSIC_SRC) {
+    var audio = new Audio(MUSIC_SRC);
+    audio.loop = true; audio.volume = MUSIC_VOLUME;
+    var gate = document.getElementById("gate"), mus = document.getElementById("mus");
+    gate.classList.add("on"); mus.classList.add("on");
+    document.body.style.overflow = "hidden";
+    var sync = function(){ mus.classList.toggle("mute", audio.paused); };
+    var openGate = function(){
+      try { var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){}
+      gate.classList.add("out");
+      document.body.style.overflow = "";
+      setTimeout(sync, .150);
+    };
+    document.getElementById("enter").addEventListener("click", openGate);
+    mus.addEventListener("click", function(){
+      if (audio.paused) { try { var p = audio.play(); if (p && p.catch) p.catch(function(){}); } catch(e){} }
+      else { audio.pause(); }
+      sync();
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) audio.pause();
+      else if (gate.classList.contains("out") && !mus.classList.contains("mute")) {
+        try { var p2 = audio.play(); if (p2 && p2.catch) p2.catch(function(){}); } catch(e){}
+      }
+    });
+    sync();
+  }
+} catch(e){
+  /* kalau musik error, pastikan layar masuk nggak nutup web */
+  var g = document.getElementById("gate");
+  if (g) g.className = "gate";
+  document.body.style.overflow = "";
+}
+</script>
+</body>
+</html>
